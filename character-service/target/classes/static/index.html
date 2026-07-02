@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D&D Middle Earth — Character Forge</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --ink:      #1c1510;
+  --parchment:#f5edd6;
+  --aged:     #e8d9b0;
+  --vellum:   #d4c28a;
+  --ember:    #c0392b;
+  --ember-dim:#8b2020;
+  --gold:     #b8860b;
+  --gold-lit: #d4a017;
+  --stone:    #4a4035;
+  --shadow:   #2c241c;
+  --mist:     #7a6e5f;
+  --rune:     #e8c870;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--shadow);
+  color: var(--parchment);
+  min-height: 100vh;
+}
+
+/* ── HEADER ─────────────────────────────────────────── */
+header {
+  background: linear-gradient(180deg, #0d0a07 0%, var(--shadow) 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header .rune-mark { font-size: 36px; line-height: 1; }
+header h1 {
+  font-family: 'Crimson Text', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--rune);
+  letter-spacing: 0.04em;
+}
+header p {
+  font-size: 13px;
+  color: var(--mist);
+  margin-top: 2px;
+}
+
+/* ── TABS ────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  gap: 0;
+  background: #0d0a07;
+  border-bottom: 1px solid var(--gold);
+  padding: 0 32px;
+}
+.tab {
+  padding: 13px 22px;
+  background: none;
+  border: none;
+  color: var(--mist);
+  cursor: pointer;
+  font-family: 'Crimson Text', serif;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tab:hover { color: var(--parchment); }
+.tab.active {
+  color: var(--rune);
+  border-bottom-color: var(--ember);
+  font-weight: 600;
+}
+.tab .badge {
+  background: var(--ember-dim);
+  color: var(--parchment);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  border-radius: 20px;
+  padding: 1px 6px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* ── CONTENT PANELS ──────────────────────────────────── */
+.panel { display: none; padding: 28px 32px; }
+.panel.active { display: block; }
+
+.panel-title {
+  font-family: 'Crimson Text', serif;
+  font-size: 22px;
+  color: var(--rune);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── FORMS ───────────────────────────────────────────── */
+.forge-form {
+  background: linear-gradient(135deg, #231c14 0%, #1a1410 100%);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.form-grid { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; }
+.form-field { flex: 1; min-width: 140px; }
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 8px 11px;
+  background: #0d0a07;
+  border: 1px solid #3a3028;
+  color: var(--parchment);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus { border-color: var(--gold); }
+textarea { resize: vertical; }
+select option { background: #1a1410; }
+
+.btn {
+  padding: 9px 22px;
+  background: var(--ember);
+  color: var(--parchment);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--ember-dim); }
+.btn:active { transform: scale(0.98); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.btn-ghost:hover { background: rgba(184,134,11,0.12); }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-danger { background: #6b1010; }
+.btn-danger:hover { background: #8b1a1a; }
+
+/* ── ALERTS ──────────────────────────────────────────── */
+.alert {
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin: 10px 0;
+  display: none;
+}
+.alert.ok  { display:block; background:#1b3a1f; border:1px solid #2d6a4f; color:#95d5b2; }
+.alert.err { display:block; background:#3a1010; border:1px solid #7a2020; color:#f5a5a5; }
+
+/* ── DATA TABLE ──────────────────────────────────────── */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.data-table th {
+  background: #0d0a07;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--gold);
+}
+.data-table td {
+  padding: 9px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #2a221a;
+  vertical-align: middle;
+}
+.data-table tr:hover td { background: rgba(184,134,11,0.06); }
+.data-table .race-pill {
+  background: rgba(184,134,11,0.15);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--rune);
+}
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--mist);
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+  font-size: 17px;
+}
+.loading { color: var(--mist); font-size: 13px; padding: 16px; text-align: center; }
+
+/* ── ABILITY CARDS ───────────────────────────────────── */
+.ability-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0; }
+.ability-card {
+  background: #0d0a07;
+  border: 1px solid #3a3028;
+  border-radius: 6px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.ability-card .a-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); }
+.ability-card .a-val { font-size: 30px; font-weight: 700; color: var(--ember); font-family: 'Crimson Text', serif; }
+.ability-card .a-mod { font-size: 13px; color: var(--gold-lit); }
+
+/* ─── NEW CHARACTER CARD ─────────────────────────────── */
+.char-spotlight {
+  background: linear-gradient(135deg, #1a1208 0%, #0d0a07 100%);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.char-spotlight h3 {
+  font-family: 'Crimson Text', serif;
+  font-size: 20px;
+  color: var(--rune);
+  margin-bottom: 4px;
+}
+.char-spotlight .sub { color: var(--mist); font-size: 13px; margin-bottom: 14px; }
+
+/* ════════════════════════════════════════════════════════
+   MAP SECTION
+   ════════════════════════════════════════════════════════ */
+#map-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── MAP CANVAS ──────────────────────────────────────── */
+#map-container {
+  position: relative;
+  background: #0a0806;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0,0,0,0.8);
+}
+#map-container h2 {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Crimson Text', serif;
+  font-size: 17px;
+  color: var(--rune);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px rgba(232,200,112,0.6);
+  z-index: 10;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Zone areas */
+.map-zone {
+  opacity: 0.18;
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+.map-zone:hover { opacity: 0.35; }
+.map-zone.highlighted { opacity: 0.45; }
+
+/* Zone labels */
+.zone-label {
+  font-family: 'Crimson Text', serif;
+  font-size: 11px;
+  fill: rgba(245,237,214,0.75);
+  text-anchor: middle;
+  pointer-events: none;
+  font-style: italic;
+}
+
+/* Character tokens */
+.char-token {
+  cursor: pointer;
+  transition: transform 0.2s;
+  transform-origin: center center;
+}
+.char-token:hover { transform: scale(1.25); }
+.char-token text.icon { font-size: 16px; text-anchor: middle; dominant-baseline: central; }
+.char-token .token-ring {
+  fill: none;
+  stroke-width: 2;
+  rx: 50%;
+}
+.char-token .token-bg {
+  opacity: 0.75;
+}
+
+/* Tooltip */
+#map-tooltip {
+  position: absolute;
+  background: rgba(13,10,7,0.95);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 100;
+  display: none;
+  min-width: 140px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+#map-tooltip .tt-name { color: var(--rune); font-family: 'Crimson Text', serif; font-size: 15px; font-weight: 600; }
+#map-tooltip .tt-race { color: var(--gold); font-size: 12px; margin-top: 2px; }
+#map-tooltip .tt-zone { color: var(--mist); font-size: 11px; margin-top: 4px; }
+
+/* ── SIDEBAR ─────────────────────────────────────────── */
+#map-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-card {
+  background: linear-gradient(135deg, #1a1208 0%, #0d0a07 100%);
+  border: 1px solid #3a3028;
+  border-radius: 6px;
+  padding: 16px;
+}
+.sidebar-card h3 {
+  font-family: 'Crimson Text', serif;
+  font-size: 15px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+/* Place character form */
+#place-form .form-field { margin-bottom: 10px; }
+#place-form .form-field:last-child { margin-bottom: 0; }
+
+/* Character list in sidebar */
+.map-char-list { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; }
+.map-char-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  background: #0d0a07;
+  border: 1px solid #2a221a;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  font-size: 13px;
+}
+.map-char-item:hover { border-color: var(--gold); }
+.map-char-item .ci-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+.map-char-item .ci-info { flex: 1; min-width: 0; }
+.map-char-item .ci-name { color: var(--parchment); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-char-item .ci-meta { color: var(--mist); font-size: 11px; }
+.map-char-item .ci-zone { color: var(--gold-lit); font-size: 11px; font-style: italic; }
+.map-char-item .ci-remove {
+  background: none;
+  border: none;
+  color: var(--mist);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: color 0.2s, background 0.2s;
+}
+.map-char-item .ci-remove:hover { color: var(--ember); background: rgba(192,57,43,0.15); }
+
+/* Legend */
+.legend { display: flex; flex-direction: column; gap: 6px; }
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mist);
+}
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Icon picker */
+.icon-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.icon-option {
+  font-size: 20px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+  background: #0d0a07;
+  line-height: 1;
+}
+.icon-option:hover { background: #231c14; }
+.icon-option.selected { border-color: var(--gold); background: rgba(184,134,11,0.15); }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d0a07; }
+::-webkit-scrollbar-thumb { background: #3a3028; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="rune-mark">⚔️</div>
+  <div>
+    <h1>Middle Earth — Character Forge</h1>
+    <p>Races · Classes · Characters · The Map</p>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="switchTab('races')">⚗️ Races</button>
+  <button class="tab" onclick="switchTab('classes')">📜 Classes</button>
+  <button class="tab" onclick="switchTab('characters')">⚔️ Characters</button>
+  <button class="tab" onclick="switchTab('map')">🗺️ Map <span class="badge" id="map-badge">0</span></button>
+</div>
+
+<!-- ════════ RACES ════════ -->
+<div id="panel-races" class="panel active">
+  <div class="panel-title">⚗️ Races of Middle Earth</div>
+  <div class="forge-form">
+    <div class="form-grid" id="raceForm">
+      <div class="form-field">
+        <label>Name</label>
+        <select id="r-name" required>
+          <option value="">Select race…</option>
+          <optgroup label="⚔️ Hobbits">
+            <option value="Hobbit">Hobbit</option>
+            <option value="Halfling">Halfling</option>
+          </optgroup>
+          <optgroup label="🌿 Elves">
+            <option value="Elf">Elf</option>
+            <option value="High Elf">High Elf</option>
+            <option value="Wood Elf">Wood Elf</option>
+            <option value="Dark Elf">Dark Elf</option>
+            <option value="Half-Elf">Half-Elf</option>
+          </optgroup>
+          <optgroup label="⛏️ Dwarves">
+            <option value="Dwarf">Dwarf</option>
+            <option value="Mountain Dwarf">Mountain Dwarf</option>
+            <option value="Hill Dwarf">Hill Dwarf</option>
+          </optgroup>
+          <optgroup label="🏰 Men">
+            <option value="Human">Human</option>
+          </optgroup>
+          <optgroup label="🔥 Dark Races">
+            <option value="Orc">Orc</option>
+            <option value="Half-Orc">Half-Orc</option>
+            <option value="Tiefling">Tiefling</option>
+          </optgroup>
+          <optgroup label="⚙️ Others">
+            <option value="Gnome">Gnome</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Description</label>
+        <input id="r-desc" required>
+      </div>
+      <div class="form-field">
+        <label>Traits</label>
+        <input id="r-traits" placeholder="Lucky, Brave, Stealthy">
+      </div>
+      <div class="form-field" style="min-width:70px;max-width:80px">
+        <label>STR</label><input id="r-str" type="number" value="0">
+      </div>
+      <div class="form-field" style="min-width:70px;max-width:80px">
+        <label>DEX</label><input id="r-dex" type="number" value="0">
+      </div>
+      <div class="form-field" style="min-width:70px;max-width:80px">
+        <label>CON</label><input id="r-con" type="number" value="0">
+      </div>
+      <div class="form-field" style="min-width:70px;max-width:80px">
+        <label>INT</label><input id="r-int" type="number" value="0">
+      </div>
+      <div class="form-field" style="min-width:70px;max-width:80px">
+        <label>WIS</label><input id="r-wis" type="number" value="0">
+      </div>
+      <div class="form-field" style="min-width:70px;max-width:80px">
+        <label>CHA</label><input id="r-cha" type="number" value="0">
+      </div>
+      <div class="form-field" style="display:flex;align-items:end">
+        <button class="btn" onclick="createRace()">Forge Race</button>
+      </div>
+    </div>
+  </div>
+  <div class="alert" id="race-alert"></div>
+  <div id="race-list"><div class="loading">Loading races…</div></div>
+</div>
+
+<!-- ════════ CLASSES ════════ -->
+<div id="panel-classes" class="panel">
+  <div class="panel-title">📜 Classes &amp; Callings</div>
+  <div class="forge-form">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Name</label>
+        <input id="c-name" placeholder="Ranger, Wizard…" required>
+      </div>
+      <div class="form-field">
+        <label>Description</label>
+        <input id="c-desc" required>
+      </div>
+      <div class="form-field" style="max-width:110px">
+        <label>Hit Die</label>
+        <input id="c-hd" type="number" value="8" required>
+      </div>
+      <div class="form-field">
+        <label>Primary Ability</label>
+        <input id="c-pa" placeholder="Strength">
+      </div>
+      <div class="form-field">
+        <label>Saving Throws</label>
+        <input id="c-st" placeholder="Str, Con">
+      </div>
+      <div class="form-field" style="display:flex;align-items:end">
+        <button class="btn" onclick="createClass()">Forge Class</button>
+      </div>
+    </div>
+  </div>
+  <div class="alert" id="class-alert"></div>
+  <div id="class-list"><div class="loading">Loading classes…</div></div>
+</div>
+
+<!-- ════════ CHARACTERS ════════ -->
+<div id="panel-characters" class="panel">
+  <div class="panel-title">⚔️ Characters</div>
+  <div class="forge-form">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Name</label>
+        <input id="ch-name" placeholder="Aragorn, Frodo…" required>
+      </div>
+      <div class="form-field">
+        <label>Race</label>
+        <select id="ch-race"><option value="">Select race…</option></select>
+      </div>
+      <div class="form-field">
+        <label>Class</label>
+        <select id="ch-class"><option value="">Select class…</option></select>
+      </div>
+      <div class="form-field">
+        <label>Ability Method</label>
+        <select id="ch-method">
+          <option value="standard">Standard Array</option>
+          <option value="rolled">4d6 Drop Lowest</option>
+        </select>
+      </div>
+      <div class="form-field" style="display:flex;align-items:end">
+        <button class="btn" onclick="createCharacter()">Generate!</button>
+      </div>
+    </div>
+  </div>
+  <div class="alert" id="char-alert"></div>
+  <div id="char-spotlight"></div>
+  <div style="margin-top:24px">
+    <div class="panel-title" style="font-size:17px">All Characters</div>
+    <div id="char-list"><div class="loading">Loading…</div></div>
+  </div>
+</div>
+
+<!-- ════════ MAP ════════ -->
+<div id="panel-map" class="panel">
+  <div id="map-layout">
+
+    <!-- SVG MAP -->
+    <div id="map-container">
+      <h2>✦ MIDDLE EARTH ✦</h2>
+      <svg id="map-svg" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+            <stop offset="0%"   stop-color="#1a2810"/>
+            <stop offset="50%"  stop-color="#111a0a"/>
+            <stop offset="100%" stop-color="#080c05"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="soft">
+            <feGaussianBlur stdDeviation="1.5"/>
+          </filter>
+        </defs>
+
+        <!-- Background -->
+        <rect width="800" height="560" fill="url(#bgGrad)"/>
+
+        <!-- Sea texture (west) -->
+        <path d="M0,0 Q60,80 40,180 Q20,280 50,380 Q30,460 0,560 Z"
+              fill="#0a1520" opacity="0.6"/>
+        <text x="18" y="300" fill="rgba(100,130,180,0.35)"
+              font-size="11" font-style="italic" writing-mode="vertical-rl"
+              font-family="serif">~ Belegaer ~</text>
+
+        <!-- ── ZONE AREAS (circles) ── drawn by JS from /api/map/zones -->
+        <g id="zone-layer"></g>
+        <!-- ── ZONE LABELS ── -->
+        <g id="label-layer"></g>
+        <!-- ── CHARACTER TOKENS ── -->
+        <g id="token-layer"></g>
+
+        <!-- Mountain ranges decorative -->
+        <g fill="rgba(100,80,50,0.25)" stroke="rgba(120,90,50,0.3)" stroke-width="0.5">
+          <!-- Misty Mountains -->
+          <polygon points="420,40 428,80 435,40 442,85 449,38 456,82 462,42" />
+          <polygon points="460,55 468,95 475,58 482,100 489,62 496,95"/>
+          <polygon points="436,120 444,160 450,122 456,165 462,120"/>
+          <text x="430" y="105" fill="rgba(180,150,100,0.4)" font-size="9" text-anchor="middle" font-style="italic" font-family="serif">Misty Mts.</text>
+        </g>
+        <!-- Rivers -->
+        <g stroke="rgba(80,120,180,0.3)" stroke-width="1.2" fill="none">
+          <path d="M360,200 Q380,280 370,380 Q360,440 380,500"/>
+          <path d="M280,100 Q310,150 300,220"/>
+        </g>
+
+        <!-- Compass rose -->
+        <g transform="translate(748, 40)">
+          <text x="0" y="8"  text-anchor="middle" font-size="7" fill="rgba(184,134,11,0.5)" font-family="serif">N</text>
+          <text x="0" y="34" text-anchor="middle" font-size="7" fill="rgba(184,134,11,0.5)" font-family="serif">S</text>
+          <text x="-13" y="22" text-anchor="middle" font-size="7" fill="rgba(184,134,11,0.5)" font-family="serif">W</text>
+          <text x="13" y="22" text-anchor="middle" font-size="7" fill="rgba(184,134,11,0.5)" font-family="serif">E</text>
+          <line x1="0" y1="10" x2="0" y2="32" stroke="rgba(184,134,11,0.3)" stroke-width="1"/>
+          <line x1="-11" y1="21" x2="11" y2="21" stroke="rgba(184,134,11,0.3)" stroke-width="1"/>
+        </g>
+      </svg>
+      <div id="map-tooltip">
+        <div class="tt-name" id="tt-name"></div>
+        <div class="tt-race" id="tt-race"></div>
+        <div class="tt-zone" id="tt-zone"></div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="map-sidebar">
+
+      <!-- Place Character -->
+      <div class="sidebar-card">
+        <h3>📍 Place Character</h3>
+        <div id="place-form">
+          <div class="form-field">
+            <label>Character</label>
+            <select id="place-char"><option value="">Select…</option></select>
+          </div>
+          <div class="form-field" style="margin-top:10px">
+            <label>Icon</label>
+            <div class="icon-picker" id="icon-picker">
+              <span class="icon-option selected" data-icon="⚔️">⚔️</span>
+              <span class="icon-option" data-icon="🧙">🧙</span>
+              <span class="icon-option" data-icon="🏹">🏹</span>
+              <span class="icon-option" data-icon="🛡️">🛡️</span>
+              <span class="icon-option" data-icon="🗡️">🗡️</span>
+              <span class="icon-option" data-icon="🔮">🔮</span>
+              <span class="icon-option" data-icon="💎">💎</span>
+              <span class="icon-option" data-icon="🌿">🌿</span>
+              <span class="icon-option" data-icon="🔥">🔥</span>
+              <span class="icon-option" data-icon="⚡">⚡</span>
+              <span class="icon-option" data-icon="🌊">🌊</span>
+              <span class="icon-option" data-icon="💀">💀</span>
+            </div>
+          </div>
+          <button class="btn" style="width:100%;margin-top:12px" onclick="placeCharacter()">
+            Place on Map
+          </button>
+          <div class="alert" id="place-alert"></div>
+        </div>
+      </div>
+
+      <!-- On-map characters list -->
+      <div class="sidebar-card">
+        <h3>🧭 On the Map <span id="map-count" style="color:var(--mist);font-size:13px;font-weight:400">(0)</span></h3>
+        <div class="map-char-list" id="map-char-list">
+          <div class="empty-state" style="padding:16px;font-size:14px">None placed yet</div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="sidebar-card">
+        <h3>🗝️ Zone Legend</h3>
+        <div class="legend" id="zone-legend">
+          <div class="loading">Loading…</div>
+        </div>
+      </div>
+
+    </div><!-- /sidebar -->
+  </div><!-- /map-layout -->
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   CONSTANTS
+   ═══════════════════════════════════════════════════════ */
+const RACE_SVC  = 'http://localhost:8082';
+const CLASS_SVC = 'http://localhost:8083';
+const CHAR_SVC  = 'http://localhost:8081';
+const MAP_SVC   = 'http://localhost:8084';
+
+const SVG_W = 800, SVG_H = 560; // must match viewBox
+
+/* ═══════════════════════════════════════════════════════
+   TABS
+   ═══════════════════════════════════════════════════════ */
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'map') refreshMap();
+}
+
+/* ═══════════════════════════════════════════════════════
+   UTILITY
+   ═══════════════════════════════════════════════════════ */
+async function api(url, opts = {}) {
+  const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  if (!res.ok) { const t = await res.text(); throw new Error(t || `HTTP ${res.status}`); }
+  return res.json();
+}
+
+function showAlert(id, msg, ok = true) {
+  const el = document.getElementById(id);
+  el.className = 'alert ' + (ok ? 'ok' : 'err');
+  el.textContent = msg;
+  setTimeout(() => el.className = 'alert', 4000);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RACES
+   ═══════════════════════════════════════════════════════ */
+async function loadRaces() {
+  const el = document.getElementById('race-list');
+  try {
+    const races = await api(`${RACE_SVC}/api/races`);
+    if (!races.length) { el.innerHTML = '<div class="empty-state">No races yet — forge one above</div>'; return; }
+    el.innerHTML = `<table class="data-table">
+      <thead><tr><th>Name</th><th>Traits</th><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr></thead>
+      <tbody>${races.map(r => `<tr>
+        <td><span class="race-pill">${r.name}</span></td>
+        <td style="color:var(--mist);font-style:italic">${r.traits || '—'}</td>
+        <td>${r.strengthBonus}</td><td>${r.dexterityBonus}</td><td>${r.constitutionBonus}</td>
+        <td>${r.intelligenceBonus}</td><td>${r.wisdomBonus}</td><td>${r.charismaBonus}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+    // populate dropdowns
+    const sel = document.getElementById('ch-race');
+    sel.innerHTML = '<option value="">Select race…</option>' + races.map(r => `<option value="${r.name}">${r.name}</option>`).join('');
+  } catch(e) {
+    el.innerHTML = `<div class="alert err">Could not load races: ${e.message}</div>`;
+  }
+}
+
+async function createRace() {
+  const data = {
+    name: document.getElementById('r-name').value,
+    description: document.getElementById('r-desc').value,
+    traits: document.getElementById('r-traits').value,
+    strengthBonus:      parseInt(document.getElementById('r-str').value) || 0,
+    dexterityBonus:     parseInt(document.getElementById('r-dex').value) || 0,
+    constitutionBonus:  parseInt(document.getElementById('r-con').value) || 0,
+    intelligenceBonus:  parseInt(document.getElementById('r-int').value) || 0,
+    wisdomBonus:        parseInt(document.getElementById('r-wis').value) || 0,
+    charismaBonus:      parseInt(document.getElementById('r-cha').value) || 0,
+  };
+  try {
+    await api(`${RACE_SVC}/api/races`, { method: 'POST', body: JSON.stringify(data) });
+    showAlert('race-alert', '✅ Race forged!');
+    loadRaces();
+  } catch(e) { showAlert('race-alert', '❌ ' + e.message, false); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   CLASSES
+   ═══════════════════════════════════════════════════════ */
+async function loadClasses() {
+  const el = document.getElementById('class-list');
+  try {
+    const classes = await api(`${CLASS_SVC}/api/classes`);
+    if (!classes.length) { el.innerHTML = '<div class="empty-state">No classes yet</div>'; return; }
+    el.innerHTML = `<table class="data-table">
+      <thead><tr><th>Name</th><th>Hit Die</th><th>Primary Ability</th><th>Saving Throws</th><th>Description</th></tr></thead>
+      <tbody>${classes.map(c => `<tr>
+        <td><span class="race-pill">${c.name}</span></td>
+        <td>d${c.hitDie}</td>
+        <td>${c.primaryAbility || '—'}</td>
+        <td style="color:var(--mist)">${c.savingThrows || '—'}</td>
+        <td style="color:var(--mist);font-style:italic;font-size:12px">${c.description || ''}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+    const sel = document.getElementById('ch-class');
+    sel.innerHTML = '<option value="">Select class…</option>' + classes.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+  } catch(e) {
+    el.innerHTML = `<div class="alert err">Could not load classes: ${e.message}</div>`;
+  }
+}
+
+async function createClass() {
+  const data = {
+    name: document.getElementById('c-name').value,
+    description: document.getElementById('c-desc').value,
+    hitDie: parseInt(document.getElementById('c-hd').value) || 8,
+    primaryAbility: document.getElementById('c-pa').value,
+    savingThrows: document.getElementById('c-st').value,
+  };
+  try {
+    await api(`${CLASS_SVC}/api/classes`, { method: 'POST', body: JSON.stringify(data) });
+    showAlert('class-alert', '✅ Class forged!');
+    loadClasses();
+  } catch(e) { showAlert('class-alert', '❌ ' + e.message, false); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   CHARACTERS
+   ═══════════════════════════════════════════════════════ */
+async function loadCharacters() {
+  const el = document.getElementById('char-list');
+  try {
+    const chars = await api(`${CHAR_SVC}/api/characters`);
+    if (!chars.length) { el.innerHTML = '<div class="empty-state">No characters yet</div>'; return; }
+    el.innerHTML = `<table class="data-table">
+      <thead><tr><th>Icon</th><th>Name</th><th>Race</th><th>Class</th><th>Lvl</th>
+        <th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr></thead>
+      <tbody>${chars.map(c => `<tr>
+        <td style="font-size:18px">${c.icon || '⚔️'}</td>
+        <td><strong style="color:var(--rune)">${c.name}</strong></td>
+        <td><span class="race-pill">${c.raceName}</span></td>
+        <td>${c.className}</td><td>${c.level}</td>
+        <td>${c.strength}</td><td>${c.dexterity}</td><td>${c.constitution}</td>
+        <td>${c.intelligence}</td><td>${c.wisdom}</td><td>${c.charisma}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+    // also refresh the place-char dropdown
+    const plSel = document.getElementById('place-char');
+    plSel.innerHTML = '<option value="">Select character…</option>' +
+      chars.map(c => `<option value="${c.id}" data-name="${c.name}" data-race="${c.raceName}" data-icon="${c.icon || '⚔️'}">${c.icon || '⚔️'} ${c.name} (${c.raceName})</option>`).join('');
+  } catch(e) {
+    el.innerHTML = `<div class="alert err">Could not load characters: ${e.message}</div>`;
+  }
+}
+
+async function createCharacter() {
+  const name = document.getElementById('ch-name').value;
+  const race = document.getElementById('ch-race').value;
+  const cls  = document.getElementById('ch-class').value;
+  const method = document.getElementById('ch-method').value;
+  if (!name || !race || !cls) { showAlert('char-alert', '⚠️ Fill in all fields', false); return; }
+
+  try {
+    const char = await api(`${CHAR_SVC}/api/characters`, {
+      method: 'POST',
+      body: JSON.stringify({ name, race, className: cls, method })
+    });
+    showAlert('char-alert', `✅ ${char.name} has been forged!`);
+    showCharacterSpotlight(char);
+    loadCharacters();
+  } catch(e) { showAlert('char-alert', '❌ ' + e.message, false); }
+}
+
+function showCharacterSpotlight(c) {
+  const stats = [
+    {k:'STR', v:c.strength}, {k:'DEX', v:c.dexterity}, {k:'CON', v:c.constitution},
+    {k:'INT', v:c.intelligence}, {k:'WIS', v:c.wisdom}, {k:'CHA', v:c.charisma}
+  ];
+  const cards = stats.map(s => {
+    const mod = Math.floor((s.v - 10) / 2);
+    return `<div class="ability-card">
+      <div class="a-label">${s.k}</div>
+      <div class="a-val">${s.v}</div>
+      <div class="a-mod">${mod >= 0 ? '+' : ''}${mod}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('char-spotlight').innerHTML = `
+    <div class="char-spotlight">
+      <h3>${c.icon || '⚔️'} ${c.name}</h3>
+      <div class="sub">Level ${c.level} ${c.raceName} ${c.className}${c.background ? ' · ' + c.background : ''}</div>
+      <div class="ability-grid">${cards}</div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ICON PICKER
+   ═══════════════════════════════════════════════════════ */
+let selectedIcon = '⚔️';
+
+document.querySelectorAll('.icon-option').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.icon-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedIcon = el.dataset.icon;
+  });
+});
+
+// Auto-pick icon from character selection
+document.getElementById('place-char').addEventListener('change', function() {
+  const opt = this.options[this.selectedIndex];
+  if (opt && opt.dataset.icon) {
+    const icon = opt.dataset.icon;
+    document.querySelectorAll('.icon-option').forEach(o => {
+      o.classList.toggle('selected', o.dataset.icon === icon);
+    });
+    selectedIcon = icon;
+  }
+});
+
+/* ═══════════════════════════════════════════════════════
+   MAP — ZONES
+   ═══════════════════════════════════════════════════════ */
+let zonesCache = [];
+
+async function loadZones() {
+  try {
+    zonesCache = await api(`${MAP_SVC}/api/map/zones`);
+    renderZones();
+    renderLegend();
+  } catch(e) {
+    document.getElementById('zone-legend').innerHTML = `<div class="alert err" style="display:block">map-service offline</div>`;
+  }
+}
+
+function renderZones() {
+  const zLayer = document.getElementById('zone-layer');
+  const lLayer = document.getElementById('label-layer');
+  zLayer.innerHTML = '';
+  lLayer.innerHTML = '';
+
+  zonesCache.forEach(z => {
+    const cx = (z.centerX / 100) * SVG_W;
+    const cy = (z.centerY / 100) * SVG_H;
+    const rx = (z.radius / 100) * SVG_W;
+    const ry = (z.radius / 100) * SVG_H;
+
+    // zone blob (ellipse for more organic feel)
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    circle.setAttribute('cx', cx);
+    circle.setAttribute('cy', cy);
+    circle.setAttribute('rx', rx);
+    circle.setAttribute('ry', ry * 0.72);
+    circle.setAttribute('fill', z.color || '#666');
+    circle.setAttribute('class', 'map-zone');
+    circle.setAttribute('data-zone', z.name);
+    circle.addEventListener('mouseenter', () => highlightZone(z.name, true));
+    circle.addEventListener('mouseleave', () => highlightZone(z.name, false));
+    zLayer.appendChild(circle);
+
+    // label
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', cx);
+    txt.setAttribute('y', cy);
+    txt.setAttribute('class', 'zone-label');
+    txt.textContent = z.name;
+    lLayer.appendChild(txt);
+  });
+}
+
+function highlightZone(name, on) {
+  document.querySelectorAll('.map-zone').forEach(el => {
+    if (el.dataset.zone === name) el.classList.toggle('highlighted', on);
+  });
+}
+
+function renderLegend() {
+  const legend = document.getElementById('zone-legend');
+  legend.innerHTML = zonesCache.map(z => `
+    <div class="legend-item">
+      <div class="legend-dot" style="background:${z.color}"></div>
+      <span style="color:var(--parchment)">${z.name}</span>
+      <span style="color:var(--mist);font-size:11px;margin-left:auto">${z.allowedRaces?.split(',')[0] || ''}</span>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAP — CHARACTER POSITIONS
+   ═══════════════════════════════════════════════════════ */
+let mapPositions = [];
+
+async function loadMapPositions() {
+  try {
+    mapPositions = await api(`${MAP_SVC}/api/map/characters`);
+    renderTokens();
+    renderSidebarList();
+    // update badge
+    document.getElementById('map-badge').textContent = mapPositions.length;
+    document.getElementById('map-count').textContent = `(${mapPositions.length})`;
+  } catch(e) { /* map-service offline */ }
+}
+
+function getZoneName(pos) {
+  if (pos.zone && pos.zone.name) return pos.zone.name;
+  return '?';
+}
+
+function renderTokens() {
+  const layer = document.getElementById('token-layer');
+  layer.innerHTML = '';
+
+  mapPositions.forEach(pos => {
+    const x = (pos.posX / 100) * SVG_W;
+    const y = (pos.posY / 100) * SVG_H;
+    const zone = pos.zone;
+    const color = zone ? (zone.color || '#888') : '#888';
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'char-token');
+    g.setAttribute('transform', `translate(${x},${y})`);
+
+    // background circle
+    const bg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    bg.setAttribute('r', '14');
+    bg.setAttribute('fill', color);
+    bg.setAttribute('class', 'token-bg');
+    bg.setAttribute('stroke', 'rgba(245,237,214,0.6)');
+    bg.setAttribute('stroke-width', '1.5');
+
+    // icon
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    icon.setAttribute('class', 'icon');
+    icon.setAttribute('y', '1');
+    icon.textContent = pos.icon || '⚔️';
+
+    g.appendChild(bg);
+    g.appendChild(icon);
+
+    // hover tooltip
+    g.addEventListener('mouseenter', (e) => showTooltip(e, pos));
+    g.addEventListener('mouseleave', hideTooltip);
+
+    layer.appendChild(g);
+  });
+}
+
+const tooltip = document.getElementById('map-tooltip');
+
+function showTooltip(e, pos) {
+  const rect = document.getElementById('map-container').getBoundingClientRect();
+  const svgRect = document.getElementById('map-svg').getBoundingClientRect();
+  // calc position in container coords
+  const svgX = (pos.posX / 100) * svgRect.width;
+  const svgY = (pos.posY / 100) * svgRect.height;
+  const offsetX = svgRect.left - rect.left + svgX + 18;
+  const offsetY = svgRect.top  - rect.top  + svgY - 40;
+
+  document.getElementById('tt-name').textContent = `${pos.icon || '⚔️'} ${pos.characterName}`;
+  document.getElementById('tt-race').textContent = pos.raceName;
+  document.getElementById('tt-zone').textContent = `📍 ${getZoneName(pos)}`;
+
+  tooltip.style.left = offsetX + 'px';
+  tooltip.style.top  = offsetY + 'px';
+  tooltip.style.display = 'block';
+}
+
+function hideTooltip() { tooltip.style.display = 'none'; }
+
+function renderSidebarList() {
+  const list = document.getElementById('map-char-list');
+  if (!mapPositions.length) {
+    list.innerHTML = '<div class="empty-state" style="padding:16px;font-size:14px">None placed yet</div>';
+    return;
+  }
+  list.innerHTML = mapPositions.map(pos => `
+    <div class="map-char-item" onclick="focusToken(${pos.characterId})">
+      <span class="ci-icon">${pos.icon || '⚔️'}</span>
+      <div class="ci-info">
+        <div class="ci-name">${pos.characterName}</div>
+        <div class="ci-meta">${pos.raceName}</div>
+        <div class="ci-zone">📍 ${getZoneName(pos)}</div>
+      </div>
+      <button class="ci-remove" onclick="removeFromMap(event, ${pos.characterId})" title="Remove">✕</button>
+    </div>`).join('');
+}
+
+function focusToken(characterId) {
+  const pos = mapPositions.find(p => p.characterId == characterId);
+  if (!pos) return;
+  // highlight by pulsing the token
+  const tokens = document.querySelectorAll('.char-token');
+  // find via position (rough) — we'll just scroll-hint
+  const x = (pos.posX / 100) * SVG_W;
+  const y = (pos.posY / 100) * SVG_H;
+  // show tooltip briefly at that position
+  showTooltip({ clientX: x, clientY: y }, pos);
+  setTimeout(hideTooltip, 2500);
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAP — PLACE / REMOVE
+   ═══════════════════════════════════════════════════════ */
+async function placeCharacter() {
+  const sel = document.getElementById('place-char');
+  const opt = sel.options[sel.selectedIndex];
+  if (!opt || !opt.value) { showAlert('place-alert', '⚠️ Select a character first', false); return; }
+
+  const characterId   = parseInt(opt.value);
+  const characterName = opt.dataset.name;
+  const raceName      = opt.dataset.race;
+  const icon          = selectedIcon;
+
+  try {
+    await api(`${MAP_SVC}/api/map/characters/place`, {
+      method: 'POST',
+      body: JSON.stringify({ characterId, characterName, raceName, icon })
+    });
+    showAlert('place-alert', `✅ ${characterName} placed!`);
+    await loadMapPositions();
+  } catch(e) {
+    showAlert('place-alert', '❌ ' + e.message, false);
+  }
+}
+
+async function removeFromMap(evt, characterId) {
+  evt.stopPropagation();
+  try {
+    await fetch(`${MAP_SVC}/api/map/characters/${characterId}`, { method: 'DELETE' });
+    await loadMapPositions();
+  } catch(e) { alert('Error removing: ' + e.message); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAP REFRESH
+   ═══════════════════════════════════════════════════════ */
+async function refreshMap() {
+  await loadZones();
+  await loadMapPositions();
+}
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════ */
+loadRaces();
+loadClasses();
+loadCharacters();
+
+// refresh map-badge on load silently
+(async () => {
+  try {
+    const positions = await api(`${MAP_SVC}/api/map/characters`);
+    document.getElementById('map-badge').textContent = positions.length;
+  } catch(e) { /* map-service not running yet */ }
+})();
+</script>
+</body>
+</html>

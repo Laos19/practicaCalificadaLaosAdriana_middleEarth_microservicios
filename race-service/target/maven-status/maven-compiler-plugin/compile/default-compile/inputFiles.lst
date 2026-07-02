@@ -1,0 +1,11 @@
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\application\port\input\RaceUseCase.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\application\port\output\RaceRepository.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\application\service\RaceApplicationService.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\domain\model\AbilityScoreIncrease.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\domain\model\Race.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\infrastructure\adapter\inbound\RaceRestController.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\infrastructure\adapter\outbound\JpaRaceRepositoryAdapter.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\infrastructure\adapter\outbound\RaceJpaRepository.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\infrastructure\config\BeanConfig.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\infrastructure\config\CorsConfig.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\race-service\src\main\java\com\dnd\race\RaceServiceApplication.java

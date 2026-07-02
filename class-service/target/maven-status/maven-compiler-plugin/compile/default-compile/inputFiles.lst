@@ -1,0 +1,11 @@
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\application\port\input\ClassUseCase.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\application\port\output\ClassRepository.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\application\service\DndClassApplicationService.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\DndClassServiceApplication.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\domain\model\ClassFeature.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\domain\model\DndClass.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\infrastructure\adapter\inbound\ClassRestController.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\infrastructure\adapter\outbound\DndClassJpaRepository.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\infrastructure\adapter\outbound\JpaClassRepositoryAdapter.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\infrastructure\config\BeanConfig.java
+C:\source\middleEarthSpring_JPA\middleEarthSpring_JPA\class-service\src\main\java\com\dnd\dndclass\infrastructure\config\CorsConfig.java
